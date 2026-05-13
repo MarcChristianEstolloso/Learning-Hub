@@ -1,65 +1,80 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Brain, Sparkles, ArrowRight } from "lucide-react";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen flex flex-col">
+      {/* Header */}
+      <header className="px-6 md:px-10 py-6 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div
+            className="h-9 w-9 rounded-lg flex items-center justify-center"
+            style={{ background: "var(--gradient-hero)" }}
+          >
+            <Brain className="h-5 w-5 text-primary-foreground" />
+          </div>
+
+          <span className="font-semibold tracking-tight">
+            ML Hub
+          </span>
+        </div>
+
+        <Link
+          href="/auth"
+          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          Sign in
+        </Link>
+      </header>
+
+      {/* Main */}
+      <main className="flex-1 flex items-center justify-center px-6">
+        <div className="max-w-3xl text-center py-20">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-card/50 backdrop-blur text-xs text-muted-foreground mb-8">
+            <Sparkles className="h-3.5 w-3.5 text-accent" />
+            A simple integrated web app
+          </div>
+
+          {/* Hero Title */}
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-6">
+            Machine{" "}
+            <span
+              className="bg-clip-text text-transparent"
+              style={{ backgroundImage: "var(--gradient-hero)" }}
             >
               Learning
-            </a>{" "}
-            center.
+            </span>{" "}
+            Hub
+          </h1>
+
+          {/* Description */}
+          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto mb-10">
+            A foundational platform to discover, learn, and experiment
+            with machine learning. Sign up to start exploring the future
+            of intelligent systems.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          {/* CTA */}
+          <Link
+            href="/auth"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-medium text-primary-foreground transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            style={{
+              background: "var(--gradient-hero)",
+              boxShadow: "var(--shadow-glow)",
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Get Started
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="px-6 py-6 text-center text-xs text-muted-foreground">
+        Built as a System Integration & Architecture lab exercise.
+      </footer>
     </div>
   );
 }
